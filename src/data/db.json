@@ -1,0 +1,106 @@
+{
+    "certifications": [
+        {
+            "id": 1,
+            "title": "University of San Diego",
+            "file": "/certification/university of sandiego.pdf",
+            "type": "PDF",
+            "date": "2024"
+        },
+        {
+            "id": 2,
+            "title": "University of Oslo",
+            "file": "/certification/university of oslo.pdf",
+            "type": "PDF",
+            "date": "2024"
+        },
+        {
+            "id": 3,
+            "title": "LKS Cyber Security Provincial",
+            "file": "/certification/Lks Provinsi Bidang Cyber Security.pdf",
+            "type": "PDF",
+            "date": "2024"
+        },
+        {
+            "id": 4,
+            "title": "Jakarta Government",
+            "file": "/certification/jakartagov.pdf",
+            "type": "PDF",
+            "date": "2024"
+        },
+        {
+            "id": 5,
+            "title": "PU Government",
+            "file": "/certification/PUgov.pdf",
+            "type": "PDF",
+            "date": "2024"
+        },
+        {
+            "id": 6,
+            "title": "Cimahi Government",
+            "file": "/certification/CimahiGOv.pdf",
+            "type": "PDF",
+            "date": "2023"
+        },
+        {
+            "id": 7,
+            "title": "Bantul Government",
+            "file": "/certification/BantulGov.pdf",
+            "type": "PDF",
+            "date": "2023"
+        },
+        {
+            "id": 8,
+            "title": "BMKG Government",
+            "file": "/certification/BMKGGOv.pdf",
+            "type": "PDF",
+            "date": "2023"
+        },
+        {
+            "id": 9,
+            "title": "Unair",
+            "file": "/certification/unair.pdf",
+            "type": "PDF",
+            "date": "2023"
+        },
+        {
+            "id": 10,
+            "title": "Detikcom",
+            "file": "/certification/Detikcom.png",
+            "type": "Image",
+            "date": "2023"
+        }
+    ],
+    "hallOfFame": [
+        {
+            "id": 1,
+            "name": "BBC",
+            "url": "https://www.bbc.com/backstage/security-disclosure-policy/acknowledgements/"
+        },
+        {
+            "id": 2,
+            "name": "UNESCO",
+            "url": "https://www.unesco.org/en/vulnerability-disclosure"
+        },
+        {
+            "id": 3,
+            "name": "Nokia",
+            "url": "https://www.nokia.com/notices/responsible-disclosure/"
+        },
+        {
+            "id": 4,
+            "name": "TU Delft",
+            "url": "https://www.tudelft.nl/hall-of-fame"
+        },
+        {
+            "id": 5,
+            "name": "DHS VDP",
+            "url": "https://bugcrowd.com/engagements/dhs-vdp/hall_of_fames"
+        },
+        {
+            "id": 6,
+            "name": "NASA VDP",
+            "url": "https://bugcrowd.com/engagements/nasa-vdp/hall_of_fames"
+        }
+    ]
+}
