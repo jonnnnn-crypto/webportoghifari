@@ -20,6 +20,22 @@ export default function Certifications({ data = [] }: CertificationsProps) {
     }, [data]);
 
     useEffect(() => {
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch('/api/content');
+                const json = await res.json();
+                if (json.certifications) {
+                    setCertifications(json.certifications);
+                }
+            } catch (error) {
+                console.error("Failed to poll certifications", error);
+            }
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
         // Removed fade-in animation to ensure visibility
     }, []);

@@ -19,6 +19,22 @@ export default function HallOfFame({ data = [] }: HallOfFameProps) {
     }, [data]);
 
     useEffect(() => {
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch('/api/content');
+                const json = await res.json();
+                if (json.hallOfFame) {
+                    setHallOfFame(json.hallOfFame);
+                }
+            } catch (error) {
+                console.error("Failed to poll hall of fame", error);
+            }
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
 
         gsap.utils.toArray(".hof-item").forEach((item, i) => {

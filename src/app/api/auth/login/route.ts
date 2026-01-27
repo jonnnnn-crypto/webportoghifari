@@ -4,13 +4,12 @@ import { cookies } from 'next/headers';
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { password } = body;
+        const { username, password } = body;
 
-        // Simple hardcoded password for now. 
-        // in production, use process.env.ADMIN_PASSWORD
-        const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+        const ADMIN_USERNAME = "ghifariazhar";
+        const ADMIN_PASSWORD = "Kamujahat123";
 
-        if (password === ADMIN_PASSWORD) {
+        if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
             cookies().set('admin_authenticated', 'true', {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
