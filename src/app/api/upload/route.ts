@@ -15,8 +15,8 @@ export async function POST(request: Request) {
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
 
-        // Save to public/uploads
-        const uploadDir = path.join(process.cwd(), 'public/uploads');
+        // Save to public/certification
+        const uploadDir = path.join(process.cwd(), 'public/certification');
         if (!fs.existsSync(uploadDir)) {
             fs.mkdirSync(uploadDir, { recursive: true });
         }
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
         const filepath = path.join(uploadDir, filename);
         await writeFile(filepath, buffer);
 
-        return NextResponse.json({ success: true, url: `/uploads/${filename}` });
+        return NextResponse.json({ success: true, url: `/certification/${filename}` });
     } catch (error) {
         return NextResponse.json({ error: 'Upload failed' }, { status: 500 });
     }

@@ -44,40 +44,56 @@ export default function AdminDashboard() {
         e.preventDefault();
         setUploading(true);
 
-        let fileUrl = '';
+        try {
+            let fileUrl = '';
 
-        // Upload file if exists and needed (for certifications)
-        if (activeTab === 'certifications' && file) {
-            const formData = new FormData();
-            formData.append('file', file);
+            // Upload file if exists and needed (for certifications)
+            if (activeTab === 'certifications' && file) {
+                const formData = new FormData();
+                formData.append('file', file);
 
-            const uploadRes = await fetch('/api/upload', {
+                const uploadRes = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!uploadRes.ok) {
+                    throw new Error('File upload failed');
+                }
+
+                const uploadJson = await uploadRes.json();
+                fileUrl = uploadJson.url;
+            }
+
+            // Submit Item
+            const itemPayload = {
+                ...newItem,
+                ...(fileUrl && { file: fileUrl })
+            };
+
+            const res = await fetch('/api/content', {
                 method: 'POST',
-                body: formData
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: activeTab, item: itemPayload })
             });
 
-            const uploadJson = await uploadRes.json();
-            fileUrl = uploadJson.url;
+            if (!res.ok) {
+                throw new Error('Failed to save item');
+            }
+
+            alert('Item added successfully!');
+            setNewItem({});
+            setFile(null);
+            fetchData();
+            // Reset form
+            (e.target as HTMLFormElement).reset();
+
+        } catch (error) {
+            console.error(error);
+            alert('Failed to add item. Please try again.');
+        } finally {
+            setUploading(false);
         }
-
-        // Submit Item
-        const itemPayload = {
-            ...newItem,
-            ...(fileUrl && { file: fileUrl })
-        };
-
-        await fetch('/api/content', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: activeTab, item: itemPayload })
-        });
-
-        setUploading(false);
-        setNewItem({});
-        setFile(null);
-        fetchData();
-        // Reset form
-        (e.target as HTMLFormElement).reset();
     };
 
     if (isLoading) return <div className="p-10 text-white">Loading...</div>;

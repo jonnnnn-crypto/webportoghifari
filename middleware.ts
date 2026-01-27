@@ -3,16 +3,16 @@ import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
     // Check if accessing admin routes
-    if (request.nextUrl.pathname.startsWith('/admin')) {
+    if (request.nextUrl.pathname.startsWith('/dashboardadmin')) {
         // Skip login page
-        if (request.nextUrl.pathname === '/admin/login') {
+        if (request.nextUrl.pathname === '/dashboardadmin/login') {
             return NextResponse.next();
         }
 
         const authCookie = request.cookies.get('admin_authenticated');
 
         if (!authCookie || authCookie.value !== 'true') {
-            return NextResponse.redirect(new URL('/admin/login', request.url));
+            return NextResponse.redirect(new URL('/dashboardadmin/login', request.url));
         }
     }
 
@@ -20,5 +20,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: '/admin/:path*',
+    matcher: '/dashboardadmin/:path*',
 };
